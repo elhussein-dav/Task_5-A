@@ -1,0 +1,42 @@
+#include <bits/stdc++.h>
+using namespace std;
+
+int main()
+{
+    long long n;
+    cin >> n;
+
+    long long sum = n * (n + 1) / 2;
+
+    if (sum % 2)
+    {
+        cout << "NO";
+        return 0;
+    }
+
+    long long need = sum / 2;
+    long long k = n;
+
+    while (need >= k)
+    {
+        need -= k;
+        k--;
+    }
+
+    long long cntA = n - k;
+    if (need > 0)
+        cntA++;
+
+    cout << "YES\n" << cntA << "\n";
+    if (need > 0)
+        cout << need << " ";
+    for (long long i = k + 1; i <= n; i++)
+        cout << i << " ";
+
+    cout << "\n" << n - cntA << "\n";
+    for (long long i = 1; i <= k; i++)
+        if (i != need)
+            cout << i << " ";
+
+    return 0;
+}
