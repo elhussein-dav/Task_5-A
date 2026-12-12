@@ -1,0 +1,17 @@
+#include <bits/stdc++.h>
+using namespace std;
+int main()   {
+string x;
+cin>>x;
+int a =1 ,b=1;
+for (int i = 1;i< x.size() ;i++){
+if (x[i]==x[i-1])
+b++;
+else 
+b=1;
+if (b > a)
+a=b;
+}
+cout<<a;
+return 0;
+}
